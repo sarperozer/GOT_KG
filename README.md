@@ -27,24 +27,14 @@ chatbot/
   README.md                 # quick start for the chatbot only
 ```
 
-## How to run
-
-**0. Neo4j.** Create a free [Neo4j Aura](https://console.neo4j.io) instance and note the URI, user and password. New Aura instances use the instance id as the user name and the database name.
-
-**1. Build the LPG.** In Aura's Query tab, on an empty database, run **Part 1** of `export/full_export.cypher`.
-
-**2. Load the ontology.**
-```bash
-pip install rdflib rdflib-neo4j neo4j
-python ontology/build_ontology.py          # optional: rewrites got_ontology.ttl
-python ontology/load_ontology_rdflib_neo4j.py
-```
-Set `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD` and, on new Aura instances, `NEO4J_DATABASE` first (PowerShell: `$env:NEO4J_URI = "..."`; macOS/Linux: `export NEO4J_URI="..."`).
-
-**3. Link and infer.** Run **Parts 2 and 3** of `export/full_export.cypher`. Part 2's check must return 0 rows; Part 3 ends with a summary of the inferred edges.
-
-**4. Validate.** Run `export/domain_range_check.cypher` (expected: 0 violations).
-
-**5. Chatbot.** Open `chatbot/graphrag_chatbot.ipynb` in Google Colab, add your Neo4j credentials and an LLM key in Colab **Secrets**, choose `LLM_PROVIDER` and run all cells. See `chatbot/README.md`. For the chatbot alone, running all of `export/full_export.cypher` in one go is enough.
+# GraphRAG Chatbot – Quick Start
+ 
+Question → LLM writes Cypher → Neo4j → LLM answers from the result, saying whether the answer comes from explicit or inferred relationships.
+ 
+1. **Create a free [Neo4j Aura](https://console.neo4j.io) instance.** Note the URI, user and password (new instances use the instance id as the user name).
+2. **Run all of `export/full_export.cypher` once, on an empty database** (Aura's Query tab). That covers Parts 1 and 3; Part 2 just does nothing without the ontology, which is harmless.
+3. **Open `graphrag_chatbot.ipynb` in Google Colab, add the secrets, and run it.** In the 🔑 Secrets panel add `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD` and `GEMINI_API_KEY` (or `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`), turn on **Notebook access**, set `LLM_PROVIDER`, then **Runtime → Run all**. `LLM_PROVIDER = 'manual'` works without an API key.
+ 
+Results of our test run: `test_results.md`.
 
 > No API keys or passwords are stored in this repository.
