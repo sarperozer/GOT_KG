@@ -32,7 +32,7 @@ chatbot/
 Question → LLM writes Cypher → Neo4j → LLM answers from the result, saying whether the answer comes from explicit or inferred relationships.
  
 1. **Create a free [Neo4j Aura](https://console.neo4j.io) instance.** Note the URI, user and password (new instances use the instance id as the user name).
-2. **Run all of `export/full_export.cypher` once, on an empty database** (Aura's Query tab). That covers Parts 1 and 3; Part 2 just does nothing without the ontology, which is harmless.
+2. **Run all of `export/full_export.cypher` once, on an empty database** (Aura's Query tab).
 3. **Open `graphrag_chatbot.ipynb` in Google Colab, add the secrets, and run it.** In the 🔑 Secrets panel add `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD` and `GEMINI_API_KEY` (or `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`), turn on **Notebook access**, set `LLM_PROVIDER`, then **Runtime → Run all**. `LLM_PROVIDER = 'manual'` works without an API key.
  
 Results of our test run: `test_results.md`.
